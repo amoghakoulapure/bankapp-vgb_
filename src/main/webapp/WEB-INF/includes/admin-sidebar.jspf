@@ -1,0 +1,68 @@
+<%--
+  admin-sidebar.jspf — Include in all ADMIN sidebar pages.
+  Requires: ${username} in session, pendingApps int calculated before include.
+  Usage: <%@ include file="/WEB-INF/includes/admin-sidebar.jspf" %>
+--%>
+<%
+    int _pendingApps = 0;
+    try { _pendingApps = new com.bankapp.dao.AccountApplicationDAO().countPending(); }
+    catch (Exception _ign) {}
+    String _activePage = request.getRequestURI();
+%>
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <img src="${pageContext.request.contextPath}/images/bank-logo.png"
+             alt="Amith Cooperative Bank" class="sidebar-logo-img">
+        <div class="brand-text">
+            <h2 class="bank-name-sf" style="font-size:11.5px;line-height:1.3;">AMITH COOPERATIVE</h2>
+            <span>Admin Portal</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a href="${pageContext.request.contextPath}/dashboard"
+           class="nav-item <%= _activePage.contains("/dashboard") ? "active" : "" %>">
+            <span class="nav-icon">📊</span><span>Dashboard</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/accounts"
+           class="nav-item <%= _activePage.contains("/accounts") ? "active" : "" %>">
+            <span class="nav-icon">👤</span><span>Accounts</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/accounts?action=new"
+           class="nav-item">
+            <span class="nav-icon">➕</span><span>New Account</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/transactions"
+           class="nav-item <%= _activePage.contains("/transactions") ? "active" : "" %>">
+            <span class="nav-icon">💸</span><span>Transactions</span>
+        </a>
+        <div class="nav-label">Customer Portal</div>
+        <a href="${pageContext.request.contextPath}/admin/applications"
+           class="nav-item <%= _activePage.contains("/applications") ? "active" : "" %>">
+            <span class="nav-icon">📋</span>
+            <span>Applications
+                <% if (_pendingApps > 0) { %>
+                <span style="background:var(--accent-red);color:white;font-size:10px;font-weight:700;
+                             border-radius:100px;min-width:17px;height:17px;display:inline-flex;
+                             align-items:center;justify-content:center;padding:0 4px;margin-left:4px;">
+                    <%= _pendingApps %>
+                </span>
+                <% } %>
+            </span>
+        </a>
+        <a href="${pageContext.request.contextPath}/contact"
+           class="nav-item <%= _activePage.contains("/contact") ? "active" : "" %>">
+            <span class="nav-icon">📞</span><span>Contact &amp; Branch</span>
+        </a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-card">
+            <div class="user-avatar"><%= username != null ? username.substring(0,1).toUpperCase() : "A" %></div>
+            <div class="user-info">
+                <div class="user-name"><%= username %></div>
+                <div class="user-role">Administrator</div>
+            </div>
+            <a href="${pageContext.request.contextPath}/logout" class="logout-btn" title="Logout">⬅</a>
+        </div>
+    </div>
+</aside>

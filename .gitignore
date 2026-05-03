@@ -1,0 +1,20 @@
+target/
+*.class
+*.war
+*.jar
+.DS_Store
+.idea/
+*.iml
+.vscode/settings.json
+
+# NEVER commit database credentials
+src/main/resources/db.properties
+
+# Tomcat server binary — do not commit
+tomcat/
+
+# Maven binary (downloaded by setup.sh) — do not commit
+tools/
+
+# Compiled JSP work files
+tomcat/work/
